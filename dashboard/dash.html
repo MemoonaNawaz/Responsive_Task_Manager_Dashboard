@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Dashboard</title>
+    <link rel="stylesheet" href="dash.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div class="all">
+<!-- main body (grid)-->
+<div class="f_body">
+                                <!-- Side Selection area -->
+  <div class="rightgrid">
+    <div class="sidelist">
+      <ul>
+        <li class="active"><i class="bi bi-speedometer2"></i> Dashboard</li>
+        <li><i class="bi bi-list-task"></i> My Task</li>
+        <li><i class="bi bi-bar-chart"></i> Statistics</li>
+        <li><i class="bi bi-folder"></i> Projects</li>
+        <li><i class="bi bi-calendar3"></i> Calendar</li>
+        <li><i class="bi bi-gear"></i> Settings</li>
+      </ul>
+    </div>
+  </div>
+                                           <!-- Main body -->
+  <div class="leftgrid">
+                                   <!-- Navbar using bootstrap -->
+    <div id="main-navigation">
+      <div>
+        <nav class="navbar navbar-expand-md  ">
+          <a class="navbar-brand" href="#">
+            <img src="/img/organizr.png" alt="" style="width: 35px; height: 35px;">
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar-collapse" aria-controls="main-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-navbar-collapse">
+            <ul class="navbar-nav" >
+              <li class="nav-item">
+                <a class="nav-link" href="#" >Home</a>
+              </li>
+              <li class="nav-item">
+                 <a class="nav-link" href="#" >About</a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="#" >Contact</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+                                <!-- Toggle usig bootstarp -->
+      <div class="form-check form-switch d-flex align-items-center gap-20">
+        <input class="form-check-input" type="checkbox" id="checkNativeSwitch">
+        <label class="form-check-label ms-2" for="checkNativeSwitch">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </label>
+      </div>
+    </div>
+
+                                <!-- Cards on top to show counting -->
+    <div class="cards" style="margin-top: 50px;">
+      <div class="card complete" style="border-radius: 20px; height: 150px;">
+        <h1>18</h1>
+        <p>Completed</p>
+      </div>
+      <div class="card inprogress" style="border-radius: 20px; height: 150px;">
+        <h1>13</h1>
+        <p>In Progress</p>
+      </div>
+      <div class="card team" style="border-radius: 20px; height: 150px;">
+        <h1>124</h1>
+        <p>Working Hours</p>
+      </div>
+    </div>
+
+    <div class="container my-4 mr-4" >
+                                  <!-- Task Form (bootstrap) -->
+      <form id="taskForm" class="mb-3" style="margin-right: 50px; margin-left: 60px;">
+        <div class="row g-2">
+          <div class="col-md-3 col-sm-12">
+            <input type="text" id="title" class="form-control" placeholder="Title of task" required>
+          </div>
+          <div class="col-md-3 ">
+            <select id="category" class="form-select" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Study">Study</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class=" col-md-3 ">
+            <input type="date" id="dueDate" class="form-control" required>
+          </div>
+          <div class=" col-md-3 ">
+            <button type="submit" class="btn w-95" style="background-color: rgb(216, 174, 68);">Add tasks</button>
+          </div>
+        </div>
+      </form>
+
+                                        <!-- Filter Buttons -->
+      <div class="container py-5">
+        <div class="text-center mb-4">
+          <button id="filterAll" class="btn btn-outline-primary mx-2" style="border-width: 2px; font-weight: bold;">All</button>
+          <button id="filterCompleted" class="btn btn-outline-success mx-2" style="border-width: 2px; font-weight: bold;">Completed</button>
+          <button id="filterPending" class="btn btn-outline-warning mx-2" style="border-width: 2px; font-weight: bold;">Pending</button>
+        </div>
+
+                                        <!-- Tasks Container -->
+        <div class="row justify-content-center g-4" id="taskList"></div>
+         <!-- JS will insert cards here -->
+        </div>
+    </div>
+  </div>
+</div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="dash.js"></script>
+</body>
+</html>
